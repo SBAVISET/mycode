@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 2026 Recognition Dashboard 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 25%, #0d2b45 50%, #1a1f3a 75%, #0a0e27 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Background glow effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Particle effects background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,215,0,0.8) 100%);
+            border-radius: 50%;
+            animation: fall linear infinite;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .dashboard-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .dashboard-header {
+            margin-bottom: 60px;
+            animation: slideDown 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffd700, #00ffff, #00ff88, #ffd700);
+            background-size: 300% 300%;
+            animation: gradient-text 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes gradient-text {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .dashboard-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .dashboard-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        /* Cards container */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 0 20px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Card styling */
+        .recognition-card {
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .card-inner {
+            width: 100%;
+            padding: 50px 40px;
+            border-radius: 20px;
+            border: 3px solid;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 350px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* BRUNDA CARD - Purple Theme */
+        .brunda-card .card-inner {
+            background: linear-gradient(135deg, #1f1a2e 0%, #3d2d47 50%, #2d1f3f 100%);
+            border-image: linear-gradient(135deg, #b894cc, #a97cb5, #9565a1) 1;
+            box-shadow: 0 0 60px rgba(184, 148, 204, 0.4), 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .brunda-card .card-inner::before {
+            background: linear-gradient(135deg, rgba(212, 165, 212, 0.1), rgba(190, 153, 188, 0.05));
+        }
+
+        .brunda-card:hover .card-inner {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 100px rgba(184, 148, 204, 0.6), 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+
+        .brunda-card:hover .card-inner::before {
+            opacity: 1;
+        }
+
+        /* SHIRSHA CARD - Blue Theme */
+        .shirsha-card .card-inner {
+            background: linear-gradient(135deg, #151f33 0%, #2a3d52 50%, #1e2f45 100%);
+            border-image: linear-gradient(135deg, #8db3d7, #7fa5cc, #7196bf) 1;
+            box-shadow: 0 0 60px rgba(141, 179, 215, 0.4), 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .shirsha-card .card-inner::before {
+            background: linear-gradient(135deg, rgba(165, 201, 217, 0.1), rgba(154, 181, 203, 0.05));
+        }
+
+        .shirsha-card:hover .card-inner {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 100px rgba(141, 179, 215, 0.6), 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+
+        .shirsha-card:hover .card-inner::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce-emoji 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        .brunda-card .card-emoji {
+            animation: bounce-emoji 2s infinite, glow-purple 3s ease-in-out infinite;
+        }
+
+        .shirsha-card .card-emoji {
+            animation: bounce-emoji 2s infinite, glow-blue 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce-emoji {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            25% { transform: translateY(-15px) rotateZ(-5deg); }
+            50% { transform: translateY(0) rotateZ(0deg); }
+            75% { transform: translateY(-10px) rotateZ(5deg); }
+        }
+
+        @keyframes glow-purple {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 165, 212, 0.6)); }
+            50% { filter: drop-shadow(0 0 25px rgba(184, 148, 204, 1)); }
+        }
+
+        @keyframes glow-blue {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(165, 201, 217, 0.6)); }
+            50% { filter: drop-shadow(0 0 25px rgba(141, 179, 215, 1)); }
+        }
+
+        .card-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .brunda-card .card-title {
+            background: linear-gradient(90deg, #d4a5d4, #c99fc8, #be99bc, #d4a5d4);
+            background-size: 200% 200%;
+            animation: gradient-text 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .shirsha-card .card-title {
+            background: linear-gradient(90deg, #a5c9d9, #9fbfd2, #9ab5cb, #a5c9d9);
+            background-size: 200% 200%;
+            animation: gradient-text 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card-button {
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .brunda-card .card-button {
+            background: linear-gradient(135deg, #b894cc, #a97cb5, #9565a1);
+            color: white;
+            box-shadow: 0 0 20px rgba(184, 148, 204, 0.5);
+            border: 2px solid #b894cc;
+        }
+
+        .brunda-card .card-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(184, 148, 204, 0.8), 0 0 60px rgba(184, 148, 204, 0.4);
+        }
+
+        .brunda-card .card-button:active {
+            transform: scale(0.95);
+        }
+
+        .shirsha-card .card-button {
+            background: linear-gradient(135deg, #8db3d7, #7fa5cc, #7196bf);
+            color: white;
+            box-shadow: 0 0 20px rgba(141, 179, 215, 0.5);
+            border: 2px solid #8db3d7;
+        }
+
+        .shirsha-card .card-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(141, 179, 215, 0.8), 0 0 60px rgba(141, 179, 215, 0.4);
+        }
+
+        .shirsha-card .card-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .dashboard-title {
+                font-size: 36px;
+            }
+
+            .card-inner {
+                min-height: 300px;
+                padding: 40px 30px;
+            }
+
+            .card-emoji {
+                font-size: 60px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-title {
+                font-size: 28px;
+            }
+
+            .dashboard-subtitle {
+                font-size: 14px;
+            }
+
+            .card-inner {
+                min-height: 280px;
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+
+            .card-emoji {
+                font-size: 50px;
+                margin-bottom: 15px;
+            }
+
+            .card-title {
+                font-size: 20px;
+            }
+
+            .card-description {
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+
+            .card-button {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .cards-container {
+                gap: 20px;
+                padding: 0 10px;
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .confetti-piece {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(500px) rotateZ(720deg) scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">🎄 2026 RECOGNITION CELEBRATION 🎄</h1>
+            <p class="dashboard-subtitle">🌟 Celebrating Excellence & Extraordinary Contributions 🌟</p>
+            <p class="dashboard-description">Click on either option below to open their personalized professional recognition card</p>
+        </div>
+
+        <!-- Cards Container -->
+        <div class="cards-container">
+            <!-- BRUNDA CARD -->
+            <div class="recognition-card brunda-card" id="brundasCard">
+                <div class="card-inner">
+                    <div class="card-content">
+                        <div class="card-emoji">👑</div>
+                        <h2 class="card-title">BAAP KA BAAP</h2>
+                        <p class="card-subtitle">BRUNDA HADADI VENKATESH</p>
+                        <p class="card-description">
+                            Celebrating precision, multitasking, and extraordinary dedication on the Sanofi ICE Team API testing. The ultimate multitalented leader! 💜
+                        </p>
+                        <button class="card-button" onclick="openBrunda()">🎉 OPEN CARD 🎉</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHIRSHA CARD -->
+            <div class="recognition-card shirsha-card" id="shirshassCard">
+                <div class="card-inner">
+                    <div class="card-content">
+                        <div class="card-emoji">⭐</div>
+                        <h2 class="card-title">SHINING STAR</h2>
+                        <p class="card-subtitle">SHIRSHA DUTTA</p>
+                        <p class="card-description">
+                            Celebrating technical excellence, strategic innovation, and exceptional leadership on the Sanofi ICE Team API testing. Pure brilliance! 💙
+                        </p>
+                        <button class="card-button" onclick="openShirsha()">🎉 OPEN CARD 🎉</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <p>✨ Both cards are ready for celebration! Click to explore their personalized messages. ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize particles (snowfall effect)
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = -10 + 'px';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create confetti burst
+        function createConfetti(x, y) {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            confettiContainer.style.left = x + 'px';
+            confettiContainer.style.top = y + 'px';
+
+            const colors = ['#ff006e', '#c2185b', '#e91e63', '#f06292', '#ffd700', '#00ff88', '#00bcd4', '#00ffff', '#ff5722', '#ff9800', '#d4a5d4', '#a5c9d9'];
+            const confettiCount = 80;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = (Math.random() - 0.5) * 200 + 'px';
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                piece.style.width = (Math.random() * 8 + 4) + 'px';
+                piece.style.height = (Math.random() * 8 + 4) + 'px';
+                piece.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                confettiContainer.appendChild(piece);
+            }
+
+            document.body.appendChild(confettiContainer);
+            setTimeout(() => confettiContainer.remove(), 3500);
+        }
+
+        // Open Brunda's card
+        function openBrunda() {
+            const rect = document.getElementById('brundasCard').getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            createConfetti(centerX, centerY);
+            
+            setTimeout(() => {
+                const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+                const brundasPath = 'file://' + basePath + 'BAAP_KA_BAAP_BRUNDA.html';
+                window.open(brundasPath, '_blank');
+            }, 300);
+        }
+
+        // Open Shirsha's card
+        function openShirsha() {
+            const rect = document.getElementById('shirshassCard').getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            createConfetti(centerX, centerY);
+            
+            setTimeout(() => {
+                const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+                const shirshassPath = 'file://' + basePath + 'SHINING_STAR_SHIRSHA.html';
+                window.open(shirshassPath, '_blank');
+            }, 300);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+
+        // Add click animations
+        document.getElementById('brundasCard').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 10);
+        });
+
+        document.getElementById('shirshassCard').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 10);
+        });
+    </script>
+</body>
+</html>

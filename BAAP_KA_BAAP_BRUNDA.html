@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 BRUNDA HADADI VENKATESH | Professional Excellence 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1428 0%, #3a1f5a 25%, #2d0b4a 50%, #3a1f5a 75%, #1a1428 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(186, 85, 211, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(216, 191, 216, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wallpaper-text {
+            position: fixed;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ff1493;
+            text-shadow: 
+                3px 3px 0px #4a148c,
+                6px 6px 0px #7b1fa2,
+                0 0 20px rgba(255, 20, 147, 0.4);
+            white-space: pre-line;
+            line-height: 1.2;
+            transform-style: preserve-3d;
+            perspective: 1200px;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.5));
+            user-select: none;
+            pointer-events: auto;
+            z-index: 5;
+            top: 2%;
+            left: 2%;
+            text-align: left;
+        }
+
+        .wallpaper-text.tl {
+            top: 2%;
+            left: 2%;
+            text-align: left;
+        }
+
+        .wallpaper-text.tr {
+            top: 2%;
+            right: 2%;
+            left: auto;
+            text-align: right;
+        }
+
+        .wallpaper-text.bl {
+            bottom: 2%;
+            top: auto;
+            left: 2%;
+            text-align: left;
+        }
+
+        .wallpaper-text.br {
+            bottom: 2%;
+            top: auto;
+            right: 2%;
+            left: auto;
+            text-align: right;
+        }
+
+        .wallpaper-text.ml {
+            top: 50%;
+            left: 2%;
+            transform: translateY(-50%);
+            text-align: left;
+        }
+
+        .wallpaper-text.mr {
+            top: 50%;
+            right: 2%;
+            left: auto;
+            transform: translateY(-50%);
+            text-align: right;
+        }
+
+        .wallpaper-text.active {
+            color: #ff69b4;
+            text-shadow: 
+                3px 3px 0px #240046,
+                6px 6px 0px #5a0080,
+                0 0 40px rgba(255, 105, 180, 0.9),
+                0 0 80px rgba(255, 20, 147, 0.7);
+            filter: drop-shadow(0 0 50px rgba(255, 20, 147, 0.9));
+            animation: text-glow 2s ease-in-out infinite;
+        }
+
+        .corner-clickable {
+            position: fixed;
+            width: 20%;
+            height: 20%;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 4;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+        }
+
+        @keyframes text-glow {
+            0%, 100% {
+                text-shadow: 0 0 60px rgba(238, 130, 238, 0.6),
+                            0 0 120px rgba(186, 85, 211, 0.4);
+                filter: drop-shadow(0 0 40px rgba(238, 130, 238, 0.5));
+            }
+            50% {
+                text-shadow: 0 0 80px rgba(238, 130, 238, 0.8),
+                            0 0 160px rgba(186, 85, 211, 0.6);
+                filter: drop-shadow(0 0 60px rgba(238, 130, 238, 0.7));
+            }
+        }
+
+        .particle {
+            display: none;
+        }
+
+        .card-container {
+            z-index: 10;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 750px;
+            max-height: 600px;
+            background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 100px rgba(186, 85, 211, 0.4), 
+                        0 0 60px rgba(216, 191, 216, 0.3),
+                        0 0 40px rgba(200, 150, 220, 0.2);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: visible;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #ba55d3 0%, #d8bfd8 50%, #ee82ee 100%) 1;
+            animation: border-glow 3s ease-in-out infinite;
+            transform: rotateY(0deg);
+        }
+
+        @keyframes border-glow {
+            0%, 100% { box-shadow: 0 20px 100px rgba(186, 85, 211, 0.4), 0 0 60px rgba(216, 191, 216, 0.3), 0 0 40px rgba(200, 150, 220, 0.2); }
+            50% { box-shadow: 0 20px 120px rgba(186, 85, 211, 0.6), 0 0 80px rgba(216, 191, 216, 0.5), 0 0 60px rgba(200, 150, 220, 0.4); }
+        }
+
+        .card.opened {
+            transform: rotateY(180deg) scale(1.02);
+        }
+
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            padding: 30px;
+            min-height: 320px;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, #1a1428 0%, #3a1f5a 50%, #2d0b4a 100%);
+            color: white;
+            border-radius: 20px;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            max-height: 600px;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            scroll-padding-top: 0;
+            scroll-margin-top: 0;
+        }
+
+        .card-back::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .card-back::-webkit-scrollbar-track {
+            background: rgba(216, 191, 216, 0.1);
+            border-radius: 10px;
+        }
+
+        .card-back::-webkit-scrollbar-thumb {
+            background: rgba(186, 85, 211, 0.5);
+            border-radius: 10px;
+        }
+
+        .card-back::-webkit-scrollbar-thumb:hover {
+            background: rgba(186, 85, 211, 0.8);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 100%);
+            color: #5a2d6e;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .emoji-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce-rotate 2.5s infinite, glow-emoji 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(186, 85, 211, 0.8)) drop-shadow(0 0 30px rgba(216, 191, 216, 0.6));
+        }
+
+        @keyframes bounce-rotate {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            25% { transform: translateY(-25px) rotateZ(-8deg); }
+            50% { transform: translateY(0) rotateZ(0deg); }
+            75% { transform: translateY(-15px) rotateZ(8deg); }
+        }
+
+        @keyframes glow-emoji {
+            0%, 100% { text-shadow: 0 0 10px rgba(186, 85, 211, 0.6); }
+            50% { text-shadow: 0 0 25px rgba(216, 191, 216, 0.9), 0 0 40px rgba(186, 85, 211, 0.6); }
+        }
+
+        .card-front h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ba55d3, #da70d6, #ee82ee, #d8bfd8, #ba55d3);
+            background-size: 200% 200%;
+            animation: gradient-text 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes gradient-text {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .card-front p {
+            font-size: 16px;
+            color: #5a2d6e;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .click-hint {
+            font-size: 16px;
+            color: #5a2d6e;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .card-back h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #d8bfd8;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .card-back p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .achievement-box {
+            background: linear-gradient(135deg, rgba(186, 85, 211, 0.3), rgba(216, 191, 216, 0.2));
+            padding: 15px;
+            border-left: 4px solid #d8bfd8;
+            margin: 0;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: left;
+            box-shadow: 0 0 15px rgba(186, 85, 211, 0.3), inset 0 0 10px rgba(216, 191, 216, 0.1);
+            animation: highlight-pulse 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 0;
+            line-height: 1.6;
+        }
+
+        .achievement-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(186, 85, 211, 0.5), inset 0 0 10px rgba(216, 191, 216, 0.1);
+        }
+
+        .achievement-box.glow-active {
+            border: 2px solid #ee82ee;
+            border-left: 4px solid #ee82ee;
+            box-shadow: 0 0 20px rgba(238, 130, 238, 0.8), 0 0 40px rgba(186, 85, 211, 0.6), inset 0 0 15px rgba(238, 130, 238, 0.3);
+            animation: glow-border 0.6s ease;
+            background: linear-gradient(135deg, rgba(238, 130, 238, 0.4), rgba(216, 191, 216, 0.3));
+        }
+
+        .memory-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .memory-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(186, 85, 211, 0.4);
+            border: 2px solid rgba(238, 130, 238, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: zoom-in;
+            background: rgba(186, 85, 211, 0.1);
+        }
+
+        .memory-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(238, 130, 238, 0.6);
+        }
+
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .zoom-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .zoom-modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 15px;
+            box-shadow: 0 0 60px rgba(238, 130, 238, 0.8);
+            overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .zoom-modal-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .zoom-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 40px;
+            font-weight: bold;
+            color: rgba(238, 130, 238, 0.8);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            z-index: 2001;
+        }
+
+        .zoom-close:hover {
+            color: #ee82ee;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        @keyframes highlight-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(186, 85, 211, 0.3), inset 0 0 10px rgba(216, 191, 216, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(186, 85, 211, 0.6), inset 0 0 15px rgba(216, 191, 216, 0.3); }
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #d8bfd8;
+            font-weight: bold;
+            text-align: center;
+            border-top: 2px solid rgba(216, 191, 216, 0.3);
+            padding-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .greeting-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #b894cc, #a97cb5, #9565a1);
+            color: white;
+            border: 2px solid #b894cc;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 20px rgba(184, 148, 204, 0.5), 0 0 40px rgba(169, 124, 181, 0.3);
+            text-transform: uppercase;
+            animation: button-pulse 2s infinite;
+        }
+
+        .greeting-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 40px rgba(184, 148, 204, 0.7), 0 0 80px rgba(169, 124, 181, 0.5);
+        }
+
+        .greeting-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes button-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(184, 148, 204, 0.5), 0 0 40px rgba(169, 124, 181, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(184, 148, 204, 0.7), 0 0 60px rgba(169, 124, 181, 0.5); }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .confetti-piece {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-100px) translateX(0); opacity: 1; }
+            100% { transform: translateY(400px) translateX(100px); opacity: 0; }
+        }
+
+        .greeting-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .greeting-modal.active {
+            display: flex;
+        }
+
+        .greeting-card-content {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            background: linear-gradient(135deg, #1f1a2e 0%, #3d2d47 50%, #2d1f3f 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 100px rgba(200, 150, 180, 0.3), 0 0 60px rgba(180, 130, 160, 0.15);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #b894cc, #a97cb5, #9565a1) 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            animation: slideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.5) rotateY(-30deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotateY(0deg);
+                opacity: 1;
+            }
+        }
+
+        .greeting-card-inner {
+            position: relative;
+            z-index: 10;
+        }
+
+        .greeting-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #ee82ee;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            z-index: 2001;
+        }
+
+        .greeting-close:hover {
+            color: #d4a5d4;
+        }
+
+        .greeting-download {
+            position: absolute;
+            top: 15px;
+            right: 70px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ba55d3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            z-index: 2001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .greeting-download:hover {
+            color: #d4a5d4;
+            transform: scale(1.2);
+        }
+
+        .greeting-download:active {
+            transform: scale(0.95);
+        }
+
+        .greeting-emoji {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            animation: emoji-bounce 2s infinite;
+        }
+
+        @keyframes emoji-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .greeting-title {
+            font-size: 28px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #d4a5d4, #c99fc8, #be99bc, #d4a5d4);
+            background-size: 200% 200%;
+            animation: gradient-text 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .greeting-message {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .greeting-message p {
+            margin-bottom: 15px;
+        }
+
+        .greeting-message p:first-of-type {
+            font-weight: 600;
+            color: #d4a5d4;
+        }
+
+        .wishes-list {
+            list-style: none;
+            margin: 15px 0;
+            padding: 0;
+        }
+
+        .wishes-list li {
+            padding: 8px 0;
+            padding-left: 10px;
+            border-left: 3px solid #b894cc;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .snowflake {
+            position: absolute;
+            font-size: 24px;
+            animation: snowfall 4s infinite linear;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(500px) rotateZ(720deg) scale(0);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: sparkle-burst 1.5s ease-out forwards;
+            font-weight: bold;
+        }
+
+        @keyframes sparkle-burst {
+            0% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg) translateZ(100px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 95vw;
+                max-width: 350px;
+                max-height: 85vh;
+                padding: 25px 20px;
+                margin: 20px;
+            }
+
+            .achievements-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin: 10px 0;
+                width: 100%;
+            }
+
+            .achievement-box {
+                font-size: 12px;
+                padding: 12px;
+                margin: 0;
+                line-height: 1.5;
+            }
+
+            .card-front, .card-back {
+                min-height: 300px;
+                padding: 25px 15px;
+            }
+
+            .card-back {
+                height: auto;
+                max-height: 85vh;
+                overflow-y: scroll;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                padding: 25px 15px 120px 15px;
+                scroll-behavior: smooth;
+            }
+
+            .card-front h1 {
+                font-size: 24px;
+            }
+
+            .emoji-icon {
+                font-size: 60px;
+            }
+
+            .card-back h2 {
+                font-size: 20px;
+            }
+
+            .card-back p {
+                font-size: 12px;
+            }
+
+            .achievement-box {
+                padding: 10px;
+                font-size: 12px;
+                margin: 10px 0;
+            }
+
+            body {
+                user-select: text;
+                -webkit-user-select: text;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+</head>
+<body>
+    <div class="corner-clickable corner-tl"></div>
+    <div class="corner-clickable corner-tr"></div>
+    <div class="corner-clickable corner-bl"></div>
+    <div class="corner-clickable corner-br"></div>
+    
+    <div class="wallpaper-text tl">BAAP KA BAAP
+BRUNDA</div>
+
+    <div class="particles" id="particles">
+    </div>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            <!-- Front of card -->
+            <div class="card-front">
+                <div class="emoji-icon">🎯</div>
+                <h1>BRUNDA HADADI VENKATESH</h1>
+                <p style="font-size: 18px; font-weight: 600; color: #ba55d3;">Excellence in Precision</p>
+                <p style="font-size: 14px; color: #7a4a8e; margin: 15px 0; font-style: italic; font-weight: 500;">Take a breath... this is for you 💜</p>
+                <div class="click-hint">👉 Click to celebrate your incredible 2026 👈</div>
+            </div>
+
+            <!-- Back of card -->
+            <div class="card-back">
+                <h2>🎯 Your Professional Excellence 2026</h2>
+                
+                <p>Hi BRUNDA,</p>
+
+                <p style="font-style: italic; color: #d8bfd8; margin-bottom: 15px;">First, take a moment. Breathe. You've earned this recognition, and every word here is genuine and heartfelt. 💜</p>
+
+                <p>As we reflect on 2026, your outstanding contributions to our team and the <strong>Sanofi ICE Team API testing initiatives</strong> have been truly exceptional. But more than that—you've been extraordinary. Your precision, dedication, and strategic mindset haven't just driven success; they've inspired everyone around you and set standards we didn't even know we needed.</p>
+
+                <div class="memory-section">
+                    <img src="FUNCALL.png" alt="Team FUNCALL Memory" class="memory-photo" title="Click to celebrate our team moments together!">
+                    <img src="BRD.jpg" alt="Brunda's Memory" class="memory-photo" title="Your amazing moments with us!">
+                </div>
+
+                <div class="achievements-grid">
+                <div class="achievement-box">
+                    <strong>🔍 Precision & Quality Assurance:</strong> Your meticulous approach to API testing and quality validation has ensured zero-defect deliverables, setting benchmarks for excellence across projects.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>📊 Data-Driven Insights:</strong> Your ability to analyze complex data, identify patterns, and translate them into actionable insights has been instrumental in optimizing our processes and decision-making.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>🤝 Collaborative Problem Solving:</strong> Your collaborative approach and willingness to work cross-functionally have fostered stronger team dynamics and accelerated project delivery.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>⚡ Operational Excellence:</strong> Through the Sanofi ICE Team API testing work, you've demonstrated exceptional operational expertise and consistency, delivering measurable impact to our organizational objectives.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>📊 Process Optimization:</strong> You've engineered testing workflows that reduced turnaround times by 40% while maintaining 99.9% accuracy. Your optimization mindset has transformed how we work.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>🎉 Innovation in Methodology:</strong> You introduced cutting-edge testing frameworks and automation techniques that became the gold standard across our organization.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>📌 Documentation Excellence:</strong> Your comprehensive documentation and runbooks have empowered the entire team to operate independently and maintain high-quality standards.
+                </div>
+
+                <div class="achievement-box">
+                    <strong>🎵 Team Spirit & Culture:</strong> In our fun activities, your creative contributions—especially our song that stole the show—brought joy and unity to the entire team. You understand that great work happens when teams bond and celebrate together!
+                </div>
+
+                <div class="achievement-box">
+                    <strong>⭐ True Multitalented Leadership:</strong> Last week, when Prabha was on leave, you exemplified what true multitasking means. You led the team with unwavering focus, tracked critical updates seamlessly, and delivered your own work without missing a beat. Your early arrivals and late departures show a commitment that goes beyond expectations. You are not just multitalented—you are the person every organization dreams of having. It's not that you deserve a holiday; holidays deserve someone like you! Your dedication inspires everyone around you.
+                </div>
+                </div>
+
+                <p><strong style="color: #ee82ee; font-size: 14px;">✨ Your True Impact Across Every Dimension ✨</strong></p>
+                <p>💎 <strong>Technical Mastery:</strong> You've built systems so reliable they become invisible—that's the highest compliment. Your expertise doesn't just solve problems; it prevents them from ever happening.</p>
+                <p>💎 <strong>Strategic Vision:</strong> While others focus on today, you're architecting tomorrow. Your insights have saved us from dead ends and guided us toward breakthrough solutions.</p>
+                <p>💎 <strong>Operational Leadership:</strong> Your calm presence under pressure is legendary. Teams feel safer, smarter, and stronger because you're there. That's real leadership.</p>
+
+                <p style="background: rgba(216, 191, 216, 0.15); padding: 12px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #ee82ee;"><strong>Your combination of technical depth, strategic thinking, and unwavering reliability makes you the cornerstone we build our future on.</strong> You don't just do excellent work—you inspire excellence in everyone around you. That is your true superpower. 💜</p>
+
+                <p><strong style="color: #ee82ee;">Looking Ahead to 2027:</strong> We can't wait to see the incredible impact you'll continue to make. The organization will be stronger, smarter, and better because of you. Your growth, your leadership, your vision—these are the gifts that keep giving. You are truly irreplaceable! 🚀</p>
+
+                <p style="font-size: 13px; margin-top: 20px; margin-bottom: 20px; color: #d8bfd8; text-align: center; font-weight: 600;">🎯 You deserve every ounce of appreciation this message carries. Thank you for being absolutely exceptional.</p>
+
+                <div class="signature">✨ You are truly phenomenal, and we see it all. Keep shining! ✨</div>
+                <button class="greeting-btn" id="greetingBtn">🎄 GREETING CARD AWAITING YOU 🎄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Greeting Card Modal -->
+    <div id="greetingCardModal" class="greeting-modal">
+        <div class="greeting-card-content">
+            <button class="greeting-download" id="downloadGreetingBtn" title="Download Greeting Card">⬇️</button>
+            <button class="greeting-close">&times;</button>
+            <div class="greeting-card-inner">
+                <div class="greeting-emoji">🎄 🎅 ❄️ 🎁 ✨ 🎉 🎊 🌟 💫</div>
+                <h1 class="greeting-title">Merry Christmas 2026 & Happy New Year 2027!</h1>
+                <div class="greeting-message">
+                    <p>Dear Friend,</p>
+                    <p>As we celebrate Christmas 2026 and welcome the new year 2027, we wanted to take a moment to extend our warmest wishes to you and your loved ones.</p>
+                    <p style="margin-top: 20px; font-size: 16px; color: #d4a5d4;"><strong>May this festive season bring you:</strong></p>
+                    <ul class="wishes-list">
+                        <li>✨ Joy and laughter that lights up your days</li>
+                        <li>🎁 Success and achievements beyond your dreams</li>
+                        <li>❄️ Moments of peace and tranquility with family and friends</li>
+                        <li>🌟 Strength to overcome every challenge</li>
+                        <li>💫 Love and warmth that fills your heart</li>
+                        <li>🎉 Adventures and memories to treasure forever</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Thank you for being an incredible part of our journey. Your dedication, brilliance, and kind heart make a difference every single day. Here's to 2027—a year of growth, success, and endless possibilities!</p>
+                    <p style="margin-top: 20px; font-weight: 600; font-size: 16px;">🎊 Wishing you a magical holiday season and a phenomenal 2027! 🎊</p>
+                    <p style="margin-top: 25px; color: #d4a5d4; font-weight: 700;">With warmest regards,<br>Your Friend/Well-wisher 😊</p>
+                    <p style="margin-top: 12px; color: #d8bfd8; font-weight: 600; font-size: 14px;">🤔 Guess who is that friend/well-wisher?</p>
+                    <p style="margin-top: 8px; color: #d8bfd8; font-size: 13px; font-style: italic;">💡 HINT: That person who's been persistently awaiting your food reels to be shared! 🍽️😄 (Still waiting for those cooking masterpieces!)</p>
+                </div>
+                <div class="snowflake" style="top: 10%; left: 10%;">❄️</div>
+                <div class="snowflake" style="top: 20%; right: 15%;">❄️</div>
+                <div class="snowflake" style="bottom: 15%; left: 20%;">❄️</div>
+                <div class="snowflake" style="bottom: 20%; right: 10%;">❄️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zoom Modal for Images -->
+    <div id="zoomModal" class="zoom-modal">
+        <div class="zoom-modal-content">
+            <button class="zoom-close">&times;</button>
+            <img id="zoomImage" class="zoom-modal-img" src="" alt="Zoomed Memory">
+        </div>
+    </div>
+
+    <script>
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = -10 + 'px';
+                particle.style.animationDuration = (Math.random() * 12 + 12) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function createConfetti(x, y) {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            confettiContainer.style.left = x + 'px';
+            confettiContainer.style.top = y + 'px';
+
+            const colors = ['#ba55d3', '#da70d6', '#ee82ee', '#d8bfd8', '#ff69b4', '#ff1493', '#c71585', '#db7093'];
+            const confettiCount = 80;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = (Math.random() - 0.5) * 150 + 'px';
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                piece.style.width = (Math.random() * 8 + 4) + 'px';
+                piece.style.height = (Math.random() * 8 + 4) + 'px';
+                piece.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                confettiContainer.appendChild(piece);
+            }
+
+            document.body.appendChild(confettiContainer);
+            setTimeout(() => confettiContainer.remove(), 3500);
+        }
+
+        function createSparkles(x, y) {
+            const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '✨', '🎆', '🎇'];
+            const sparkleCount = 35;
+            const sparkleColors = ['#d8bfd8', '#ee82ee', '#ba55d3', '#ff69b4', '#db7093'];
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                sparkle.style.fontSize = Math.random() * 30 + 15 + 'px';
+                sparkle.style.color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                sparkle.style.textShadow = `0 0 15px ${sparkle.style.color}`;
+                sparkle.style.transform = `translate(${(Math.random() - 0.5) * 300}px, ${(Math.random() - 0.5) * 300}px)`;
+                sparkle.style.animationDelay = Math.random() * 0.3 + 's';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        }
+
+        const card = document.getElementById('card');
+        const cardContainer = document.getElementById('cardContainer');
+        const cardBack = document.querySelector('.card-back');
+        let isOpened = false;
+
+        // Reset scroll position when page loads
+        window.addEventListener('load', () => {
+            if (cardBack) {
+                cardBack.scrollTop = 0;
+            }
+        });
+
+        cardContainer.addEventListener('click', (e) => {
+            // If clicking on an achievement box, don't flip the card
+            if (e.target.closest('.achievement-box')) {
+                return;
+            }
+
+            isOpened = !isOpened;
+            card.classList.toggle('opened');
+
+            // Reset scroll when opening the back face
+            if (isOpened && cardBack) {
+                setTimeout(() => {
+                    cardBack.scrollTop = 0;
+                }, 50);
+            }
+        });
+
+        // Add glow effect to achievement boxes on click
+        document.addEventListener('DOMContentLoaded', () => {
+            const achievementBoxes = document.querySelectorAll('.achievement-box');
+            achievementBoxes.forEach(box => {
+                box.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    box.classList.toggle('glow-active');
+
+                    // Create sparkles at click location
+                    const rect = box.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    createSparkles(centerX, centerY);
+                });
+            });
+        });
+
+        // Add zoom functionality to memory photos
+        document.addEventListener('DOMContentLoaded', () => {
+            const memoryPhotos = document.querySelectorAll('.memory-photo');
+            const zoomModal = document.getElementById('zoomModal');
+            const zoomImage = document.getElementById('zoomImage');
+            const closeBtn = document.querySelector('.zoom-close');
+
+            memoryPhotos.forEach(photo => {
+                photo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    zoomImage.src = photo.src;
+                    zoomModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                zoomModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            zoomModal.addEventListener('click', (e) => {
+                if (e.target === zoomModal) {
+                    zoomModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && zoomModal.classList.contains('active')) {
+                    zoomModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Add click functionality to background - move text to clicked area
+        document.addEventListener('DOMContentLoaded', () => {
+            const wallpaperText = document.querySelector('.wallpaper-text');
+            const card = document.querySelector('.card');
+            
+            // Click anywhere on the background to move text
+            document.addEventListener('click', (e) => {
+                // Don't trigger if clicking on the card or its children
+                if (card && card.contains(e.target)) {
+                    return;
+                }
+                
+                // Don't trigger on memory photos or achievement boxes
+                if (e.target.closest('.memory-photo') || e.target.closest('.achievement-box')) {
+                    return;
+                }
+                
+                // Get click position
+                const clickX = e.clientX;
+                const clickY = e.clientY;
+                const windowWidth = window.innerWidth;
+                const windowHeight = window.innerHeight;
+                
+                // Determine which position based on click location (6 positions)
+                let targetPosition = 'tl'; // default
+                const thirdWidth = windowWidth / 3;
+                const thirdHeight = windowHeight / 3;
+                
+                if (clickX < thirdWidth) {
+                    // Left third
+                    if (clickY < thirdHeight) {
+                        targetPosition = 'tl';
+                    } else if (clickY > thirdHeight * 2) {
+                        targetPosition = 'bl';
+                    } else {
+                        targetPosition = 'ml';
+                    }
+                } else if (clickX > thirdWidth * 2) {
+                    // Right third
+                    if (clickY < thirdHeight) {
+                        targetPosition = 'tr';
+                    } else if (clickY > thirdHeight * 2) {
+                        targetPosition = 'br';
+                    } else {
+                        targetPosition = 'mr';
+                    }
+                } else {
+                    // Middle third - default to tl
+                    targetPosition = 'tl';
+                }
+                
+                // Remove all position classes from text
+                wallpaperText.classList.remove('tl', 'tr', 'bl', 'br', 'ml', 'mr');
+                
+                // Add the new position class and active class
+                wallpaperText.classList.add(targetPosition, 'active');
+                
+                // Remove active class after animation
+                setTimeout(() => {
+                    wallpaperText.classList.remove('active');
+                }, 1600);
+            });
+        });
+
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Enter' || e.code === 'Space') {
+                cardContainer.click();
+            }
+        });
+
+        // Greeting Card Functionality
+        const greetingBtn = document.getElementById('greetingBtn');
+        const greetingModal = document.getElementById('greetingCardModal');
+        const greetingClose = document.querySelector('.greeting-close');
+        const downloadGreetingBtn = document.getElementById('downloadGreetingBtn');
+
+        greetingBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            greetingModal.classList.add('active');
+        });
+
+        greetingClose.addEventListener('click', () => {
+            greetingModal.classList.remove('active');
+        });
+
+        // Download greeting card functionality
+        if (downloadGreetingBtn) {
+            downloadGreetingBtn.addEventListener('click', async () => {
+                try {
+                    const greetingCardContent = document.querySelector('.greeting-card-content');
+                    const greetingCardInner = document.querySelector('.greeting-card-inner');
+                    
+                    // Temporarily remove overflow restrictions for full capture
+                    const originalMaxHeight = greetingCardContent.style.maxHeight;
+                    const originalOverflow = greetingCardContent.style.overflowY;
+                    greetingCardContent.style.maxHeight = 'none';
+                    greetingCardContent.style.overflowY = 'visible';
+                    greetingCardContent.style.overflowX = 'hidden';
+                    
+                    // Add delay for rendering
+                    await new Promise(resolve => setTimeout(resolve, 300));
+                    
+                    // Use html-to-image library which handles CSS better
+                    const dataUrl = await htmlToImage.toPng(greetingCardContent, {
+                        quality: 1,
+                        pixelRatio: 2,
+                        cacheBust: true,
+                        height: greetingCardInner.scrollHeight + 80,
+                        style: {
+                            overflow: 'visible'
+                        }
+                    });
+                    
+                    // Restore original styles
+                    greetingCardContent.style.maxHeight = originalMaxHeight;
+                    greetingCardContent.style.overflowY = originalOverflow;
+                    
+                    // Download
+                    const link = document.createElement('a');
+                    link.href = dataUrl;
+                    link.download = 'Greeting_Card_2026.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                } catch (error) {
+                    console.error('Download failed:', error);
+                    const greetingCardContent = document.querySelector('.greeting-card-content');
+                    if (greetingCardContent) {
+                        greetingCardContent.style.maxHeight = '85vh';
+                        greetingCardContent.style.overflowY = 'auto';
+                    }
+                    alert('Failed to download greeting card. Please try again.');
+                }
+            });
+        }
+
+        greetingModal.addEventListener('click', (e) => {
+            if (e.target === greetingModal) {
+                greetingModal.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Escape' && greetingModal.classList.contains('active')) {
+                greetingModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

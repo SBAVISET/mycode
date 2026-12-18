@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 GREETING CARD ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 25%, #0d2b45 50%, #1a1f3a 75%, #0a0e27 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Additional background glow effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Particle effects background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,215,0,0.8) 100%);
+            border-radius: 50%;
+            animation: fall linear infinite;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card container */
+        .card-container {
+            z-index: 10;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 500px;
+            max-height: 600px;
+            background: linear-gradient(135deg, #ffffff 0%, #fff9e6 50%, #f0f4ff 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 100px rgba(255, 215, 0, 0.3), 
+                        0 0 60px rgba(0, 255, 136, 0.2),
+                        0 0 40px rgba(100, 200, 255, 0.15);
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: visible;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #ffd700 0%, #00ffff 50%, #00ff88 100%) 1;
+            animation: border-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes border-glow {
+            0%, 100% { box-shadow: 0 20px 100px rgba(255, 215, 0, 0.3), 0 0 60px rgba(0, 255, 136, 0.2), 0 0 40px rgba(100, 200, 255, 0.15); }
+            50% { box-shadow: 0 20px 120px rgba(255, 215, 0, 0.5), 0 0 80px rgba(0, 255, 136, 0.4), 0 0 60px rgba(100, 200, 255, 0.3); }
+        }
+
+        .card.opened {
+            transform: rotateY(180deg) scale(1.02);
+        }
+
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            padding: 40px;
+            min-height: 320px;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2838 25%, #1a3a4a 50%, #1a2838 75%, #0f1419 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 8s ease infinite;
+            color: white;
+            border-radius: 20px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        /* Front side styling */
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            color: #2d5a6e;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .emoji {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce-rotate 2s infinite, glow-emoji 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 30px rgba(255, 20, 147, 0.4));
+        }
+
+        @keyframes bounce-rotate {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            25% { transform: translateY(-25px) rotateZ(-5deg); }
+            50% { transform: translateY(0) rotateZ(0deg); }
+            75% { transform: translateY(-15px) rotateZ(5deg); }
+        }
+
+        @keyframes glow-emoji {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 25px rgba(255, 20, 147, 0.8), 0 0 40px rgba(0, 255, 136, 0.5); }
+        }
+
+        .card-front h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff006e, #c2185b, #e91e63, #f06292, #ff006e);
+            background-size: 200% 200%;
+            animation: gradient-text 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        @keyframes gradient-text {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .card-front p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .click-hint {
+            font-size: 16px;
+            color: #333;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Back side message */
+        .card-back h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .card-back p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .message-highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(0, 255, 136, 0.2));
+            padding: 12px;
+            border-left: 5px solid;
+            border-image: linear-gradient(135deg, #ffd700, #00ff88) 1;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 13px;
+            text-align: left;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            animation: highlight-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes highlight-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), inset 0 0 15px rgba(0, 255, 136, 0.3); }
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ffd700;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .confetti-piece {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(500px) rotateZ(720deg) scale(0);
+            }
+        }
+
+        /* Sparkle animation */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: sparkle-burst 1.5s ease-out forwards;
+            font-weight: bold;
+        }
+
+        @keyframes sparkle-burst {
+            0% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg) translateZ(100px);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .card {
+                width: 95vw;
+                max-width: 350px;
+                max-height: 85vh;
+                padding: 25px 20px;
+                margin: 20px;
+            }
+
+            .card-front, .card-back {
+                min-height: 300px;
+                padding: 25px 15px;
+            }
+
+            .card-back {
+                max-height: 85vh;
+                overflow-y: scroll;
+                -webkit-overflow-scrolling: touch;
+                padding: 25px 15px;
+            }
+
+            .card-front h1 {
+                font-size: 24px;
+            }
+
+            .emoji {
+                font-size: 60px;
+            }
+
+            .card-back h2 {
+                font-size: 20px;
+            }
+
+            .card-back p {
+                font-size: 12px;
+            }
+
+            .message-highlight {
+                padding: 10px;
+                font-size: 12px;
+                margin: 10px 0;
+            }
+
+            /* Smooth scrolling for iOS */
+            body {
+                user-select: text;
+                -webkit-user-select: text;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            <!-- Front of card -->
+            <div class="card-front">
+                <div class="emoji">🎄</div>
+                <h1>CONNECT • DISCONNECT • RECONNECT</h1>
+                <p style="font-size: 18px; font-weight: 500;">✨ Holiday Message ✨</p>
+                <div class="click-hint">👇 Click me to open! 👇</div>
+            </div>
+
+            <!-- Back of card -->
+            <div class="card-back">
+                <h2>🎄 Merry Christmas & Happy New Year! 🎉</h2>
+                
+                <p>Hi Team,</p>
+
+                <p>We've <strong>CONNECTED</strong> through deadlines, meetings, messages, and the occasional "You're on mute!" Now it's time for the season's biggest plot twist: <strong>DISCONNECT mode!</strong> 🔌</p>
+
+                <div class="message-highlight">
+                    From <strong>December 25 to January 3</strong>, let's give our laptops a holiday too. They've been carrying those 47 open tabs like a champion—and frankly, some of us deserve a reboot as well. 😄
+                </div>
+
+                <p>Wishing you a <strong>Merry Christmas</strong> with delicious treats, festive cheer, and absolutely no calendar invites—and a <strong>Happy New Year</strong> full of good vibes, big laughs, and passwords that miraculously still work! 🎄🎉</p>
+
+                <p>We'll <strong>RECONNECT on January 4</strong>, refreshed and ready to roll—after checking the date, finding the charger, and remembering where we left off. Until then, may your inbox be quiet, your snacks plentiful, and your holiday dance moves deserving of a standing ovation (from the family, pets, or houseplants). 💃🕺</p>
+
+                <div class="message-highlight">
+                    <strong>Merry Christmas and a Happy New Year—may your holidays sparkle brighter than your out-of-office message, and may 2027 bring great laughs, full snack bowls, and passwords that work on the first try!</strong>
+                </div>
+
+                <div class="signature">✨ CONNECT – DISCONNECT – RECONNECT ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize particles (snowfall effect)
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = -10 + 'px';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create confetti burst
+        function createConfetti(x, y) {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            confettiContainer.style.left = x + 'px';
+            confettiContainer.style.top = y + 'px';
+
+            const colors = ['#ff006e', '#c2185b', '#e91e63', '#f06292', '#ffd700', '#00ff88', '#00bcd4', '#00ffff', '#ff5722', '#ff9800'];
+            const confettiCount = 60;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = (Math.random() - 0.5) * 150 + 'px';
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                piece.style.width = (Math.random() * 8 + 4) + 'px';
+                piece.style.height = (Math.random() * 8 + 4) + 'px';
+                piece.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                confettiContainer.appendChild(piece);
+            }
+
+            document.body.appendChild(confettiContainer);
+            setTimeout(() => confettiContainer.remove(), 3500);
+        }
+
+        // Create sparkles
+        function createSparkles(x, y) {
+            const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '✨'];
+            const sparkleCount = 25;
+            const sparkleColors = ['#ffd700', '#00ff88', '#ff006e', '#00ffff', '#ff9800'];
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                sparkle.style.fontSize = Math.random() * 30 + 15 + 'px';
+                sparkle.style.color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                sparkle.style.textShadow = `0 0 15px ${sparkle.style.color}`;
+                sparkle.style.transform = `translate(${(Math.random() - 0.5) * 300}px, ${(Math.random() - 0.5) * 300}px)`;
+                sparkle.style.animationDelay = Math.random() * 0.3 + 's';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        }
+
+        // Card click handler
+        const card = document.getElementById('card');
+        const cardContainer = document.getElementById('cardContainer');
+        let isOpened = false;
+
+        cardContainer.addEventListener('click', () => {
+            isOpened = !isOpened;
+            card.classList.toggle('opened');
+
+            if (isOpened) {
+                // Get card center position
+                const rect = card.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // Create effects
+                createConfetti(centerX, centerY);
+                createSparkles(centerX, centerY);
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Enter' || e.code === 'Space') {
+                cardContainer.click();
+            }
+        });
+    </script>
+</body>
+</html>
