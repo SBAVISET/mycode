@@ -19,10 +19,12 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             position: relative;
+            padding: 20px 0;
         }
 
         @keyframes gradient-shift {
@@ -78,13 +80,14 @@
             position: relative;
             z-index: 10;
             text-align: center;
-            padding: 40px 20px;
+            padding: 20px 20px;
             max-width: 1200px;
             width: 100%;
+            margin: 0 auto;
         }
 
         .dashboard-header {
-            margin-bottom: 60px;
+            margin-bottom: 30px;
             animation: slideDown 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
@@ -383,41 +386,57 @@
 
         @media (max-width: 600px) {
             .dashboard-title {
-                font-size: 28px;
+                font-size: 24px;
             }
 
             .dashboard-subtitle {
-                font-size: 14px;
+                font-size: 13px;
+            }
+
+            .dashboard-header {
+                margin-bottom: 20px;
             }
 
             .card-inner {
-                min-height: 280px;
-                padding: 30px 20px;
-                border-radius: 15px;
+                min-height: 240px;
+                padding: 25px 15px;
+                border-radius: 12px;
             }
 
             .card-emoji {
-                font-size: 50px;
-                margin-bottom: 15px;
+                font-size: 45px;
+                margin-bottom: 12px;
             }
 
             .card-title {
-                font-size: 20px;
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+
+            .card-subtitle {
+                font-size: 12px;
             }
 
             .card-description {
-                font-size: 12px;
-                margin-bottom: 15px;
+                font-size: 11px;
+                margin-bottom: 12px;
+                line-height: 1.4;
             }
 
             .card-button {
-                padding: 10px 20px;
-                font-size: 12px;
+                padding: 9px 18px;
+                font-size: 11px;
+                margin-top: 10px;
             }
 
             .cards-container {
-                gap: 20px;
+                gap: 15px;
                 padding: 0 10px;
+                margin-bottom: 20px;
+            }
+
+            .dashboard-container {
+                padding: 15px 10px;
             }
         }
 
